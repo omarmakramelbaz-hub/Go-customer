@@ -158,7 +158,7 @@ class PusherController with ChangeNotifier {
       final response = await http.post(
         url,
         body: {'channel_name': channelName, 'socket_id': socketId},
-        headers: {'Accept': 'application/json', if (token != '') 'Authorization': 'Bearer $token'},
+        headers: {'Accept': 'application/json', 'X-App-Scope': 'go', if (token != '') 'Authorization': 'Bearer $token'},
       );
 
       if (response.statusCode == 200) {

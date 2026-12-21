@@ -124,7 +124,7 @@ class StoreBrowseView extends StatelessWidget {
             return Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: ChoiceChip(label: Text(entry.value), selected: selected,
               onSelected: enabled(entry.key) ? (_) => onSort(entry.key) : null, showCheckmark: false,
               side: BorderSide(color: selected ? AppColors.mainAppColor.withValues(alpha: .25) : const Color(0xFFE9E9E9)),
-              selectedColor: const Color(0xFFFFF0E4), backgroundColor: Colors.white,
+              selectedColor: const Color(0xFFFFF0E4), backgroundColor: Colors.white, disabledColor: const Color(0xFFF5F5F5),
               labelStyle: AppTextStyle.text12BS(color: selected ? AppColors.mainAppColor : const Color(0xFF6B6B6B)),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))));
           }).toList())),

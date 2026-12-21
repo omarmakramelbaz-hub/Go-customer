@@ -410,7 +410,7 @@ class AuthController extends ChangeNotifier {
     Utils.loadingOff();
     if (response.state == ResponseState.complete) {
       CommonMethods.showToast(message: response.data['message']);
-      if (response.data['data']['id'] != null && response.data['data']['token'] != null) {
+      if (response.data['data']['id'] != null && (response.data['data']['token'] ?? '') != '') {
         onHaveIdANDToken?.call(response.data['data']['id'], response.data['data']['token']);
       }
 

@@ -49,6 +49,10 @@ ThemeData theme(BuildContext context) {
         fontSize: 20, fontWeight: FontWeight.w800),
       systemOverlayStyle: SystemUiOverlayStyle.dark,
     ),
+    // The app bar is white, and so is the default tab label.
+    tabBarTheme: const TabBarThemeData(
+      labelColor: GoDesign.orange, unselectedLabelColor: GoDesign.muted,
+      indicatorColor: GoDesign.orange),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true, fillColor: GoDesign.paper,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),

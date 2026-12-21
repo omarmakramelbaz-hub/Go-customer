@@ -7,6 +7,7 @@ import '../../../../helpers/theme/app_text_style.dart';
 import '../../../../helpers/translation/all_translation.dart';
 import '../../../custom_widgets/custom_image/custom_image.dart';
 import '../../my_account/controller/my_account_controller.dart';
+import '../controller/courier_payment_methods.dart';
 import '../controller/request_delegate_controller.dart';
 
 class ChoosePaymentMethodWidget extends StatelessWidget {
@@ -15,17 +16,20 @@ class ChoosePaymentMethodWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => MyAccountController()
-        ..initialSetting()
-        ..getSetting(),
+      create: (_) {
+        loadCourierOnlineMethods();
+        return MyAccountController()
+          ..initialSetting()
+          ..getSetting();
+      },
       child: Consumer<MyAccountController>(
         builder: (context, myAccountController, _) {
-          return Column(
+          return ValueListenableBuilder<Set<String>>(valueListenable: courierOnlineMethods, builder: (context, online, _) => Column(
             children: [
               PaymentMethodWidget(label: 'cash'.tr, selectedPayment: 'cash', leading: Icon(Icons.payments_outlined, color: AppColors.mainAppColor)),
               const SizedBox(height: 10),
               PaymentMethodWidget(label: 'appWalletBalance'.tr, selectedPayment: 'wallet', leading: Icon(Icons.account_balance_wallet_outlined, color: AppColors.mainAppColor)),
-              if (myAccountController.setting?.walletCardActivate == 'true') ...[
+              if (myAccountController.setting?.walletCardActivate == 'true' && online.contains('mobile_wallet')) ...[
                 const SizedBox(height: 10),
                 PaymentMethodWidget(
                   label: 'digitalWalletAndInstaPay'.tr,
@@ -36,7 +40,7 @@ class ChoosePaymentMethodWidget extends StatelessWidget {
                     height: 22,
                   ),
                 ),
-              ],              if (myAccountController.setting?.paymentCardActivate == 'true') ...[
+              ],              if (myAccountController.setting?.paymentCardActivate == 'true' && online.contains('card')) ...[
                 const SizedBox(height: 10),
                 PaymentMethodWidget(
                   label: 'creditCard'.tr,
@@ -50,7 +54,7 @@ class ChoosePaymentMethodWidget extends StatelessWidget {
               ],
 
             ],
-          );
+          ));
         },
       ),
     );
