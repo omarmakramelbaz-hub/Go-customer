@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
+import '../networking/urls.dart';
+
 class PusherController with ChangeNotifier {
   late PusherChannelsFlutter _pusher;
 
@@ -152,7 +154,7 @@ class PusherController with ChangeNotifier {
 
       // // Replace with your token retrieval logic
 
-      final url = Uri.parse('https://fasakhaninja.com/api/pusher/auth');
+      final url = Uri.parse(Urls.pusherAuth);
       final response = await http.post(
         url,
         body: {'channel_name': channelName, 'socket_id': socketId},

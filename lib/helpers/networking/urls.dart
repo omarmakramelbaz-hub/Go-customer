@@ -2,8 +2,11 @@ class Urls {
   //! ===================> Live Api <=================== !//
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://fasakhaninja.com/api/',
+    defaultValue: 'https://faskhansta.com/api/',
   );
+  /// The website the API is served from (scheme and host of [baseUrl]).
+  static String get siteOrigin => Uri.parse(baseUrl).origin;
+  static const String pusherAuth = '${baseUrl}pusher/auth';
   static const String login = '${baseUrl}user/login';
   static const String codeActivate = '${baseUrl}user/code_activate';
   static const String loginWithGoogle = '${baseUrl}auth/social/google/token';
