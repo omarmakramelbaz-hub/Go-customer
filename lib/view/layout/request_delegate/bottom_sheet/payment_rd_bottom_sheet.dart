@@ -6,6 +6,7 @@ import '../../../../helpers/theme/app_colors.dart';
 import '../../../../helpers/networking/api_helper.dart';
 import '../../../../helpers/translation/all_translation.dart';
 import '../../my_account/controller/my_account_controller.dart';
+import '../controller/courier_payment_methods.dart';
 import '../controller/request_delegate_controller.dart';
 
 class PaymentRDBottomSheet extends StatelessWidget {
@@ -18,13 +19,16 @@ class PaymentRDBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => MyAccountController()
+      create: (_) {
+        loadCourierOnlineMethods();
+        return MyAccountController()
         ..initialSetting()
-        ..getSetting(),
+        ..getSetting();
+      },
       child: Consumer<MyAccountController>(
         builder: (context, accountController, _) {
           return AnimatedBuilder(
-            animation: requestDelegateController,
+            animation: Listenable.merge([requestDelegateController, courierOnlineMethods]),
             builder: (context, _) {
               final isAr = _isArabic(context);
               final options = <_PaymentOption>[
@@ -34,7 +38,7 @@ class PaymentRDBottomSheet extends StatelessWidget {
                   subtitle: isAr ? 'الدفع من رصيد محفظة جو' : 'Pay from your GO wallet balance', icon: Icons.account_balance_wallet_outlined),
               ];
 
-              if (accountController.setting?.walletCardActivate == 'true') {
+              if (accountController.setting?.walletCardActivate == 'true' && courierOnlineMethods.value.contains('mobile_wallet')) {
                 options.add(
                   _PaymentOption(
                     value: 'v_cash',
@@ -44,7 +48,7 @@ class PaymentRDBottomSheet extends StatelessWidget {
                   ),
                 );
               }
-              if (accountController.setting?.paymentCardActivate == 'true') {
+              if (accountController.setting?.paymentCardActivate == 'true' && courierOnlineMethods.value.contains('card')) {
                 options.add(
                   _PaymentOption(
                     value: 'online',

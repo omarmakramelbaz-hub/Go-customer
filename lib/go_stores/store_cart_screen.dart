@@ -97,7 +97,7 @@ class _StoreCartScreenState extends State<StoreCartScreen> {
   @override
   Widget build(BuildContext context) {
     final disabled = busy || cart.locked;
-    final methods = (quote?['payment_methods'] as List? ?? ['cash', 'wallet', 'mobile_wallet', 'card']).cast<String>();
+    final methods = (quote?['payment_methods'] as List? ?? ['cash', 'wallet']).cast<String>();
     return Scaffold(backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(title: Text(ar ? 'سلة المنتجات' : 'Shopping cart'), actions: [if (cart.lines.isNotEmpty)
         IconButton(onPressed: disabled ? null : clear, tooltip: ar ? 'حذف السلة' : 'Clear cart', icon: const Icon(Icons.delete_outline))]),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../helpers/networking/api_helper.dart';
+import '../../../../helpers/networking/urls.dart';
 import '../model/admin_chat_model.dart';
 
 class AdminChatController extends ChangeNotifier {
@@ -79,7 +80,7 @@ class AdminChatController extends ChangeNotifier {
           'receiver_name': receiverName,
           'msg_type': '4',
           'admin_device_token': adminDeviceToken,
-          'click_action': 'https://fasakhaninja.com/admin/chat/?user_id=$senderId',
+          'click_action': '${Urls.siteOrigin}/admin/chat/?user_id=$senderId',
         },
       );
     });
